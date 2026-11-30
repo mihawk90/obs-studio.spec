@@ -53,7 +53,7 @@ fi
 
 set -x
 ### build phase
-rm ./f_downloads/obs-studio-*.tar.gz
+rm ./f_downloads/obs-studio-*.tar.gz ./f_downloads/*.patch
 tar --exclude-vcs -czf ./f_downloads/obs-studio-$mver.tar.gz ./obs-studio
 spectool -g $spec --directory ./f_downloads --define "_target_cpu $arch"
 cp *.patch ./f_downloads
