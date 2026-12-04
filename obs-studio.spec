@@ -19,6 +19,7 @@
 # use {nil} when not required
 %global version_cef_v _v2
 #global version_aja v16.2-bugfix5
+%global version_vst3sdk v3.8.1_build_84
 
 %ifarch %{power64}
 # LuaJIT is not available for POWER
@@ -28,13 +29,13 @@
 %endif
 
 Name:           obs-studio
-Version:        33.0.2
+Version:        33.1.0~beta1
 Release:        11%{?dist}
 Summary:        Open Broadcaster Software Studio
 
 License:        GPLv2+
 URL:            https://obsproject.com/
-Source0:        https://github.com/obsproject/obs-studio/archive/%{version}/%{name}-%{version}.tar.gz
+Source0:        %{name}-%{version}.tar.gz
 %ifarch %{x86_64}
 Source3:        https://cdn-fastly.obsproject.com/downloads/cef_binary_%{version_cef}_linux_x86_64%{version_cef_v}.tar.xz
 %endif
@@ -42,6 +43,7 @@ Source3:        https://cdn-fastly.obsproject.com/downloads/cef_binary_%{version
 Source3:        https://cdn-fastly.obsproject.com/downloads/cef_binary_%{version_cef}_linux_aarch64%{version_cef_v}.tar.xz
 %endif
 # Source4:        https://github.com/aja-video/ntv2/archive/refs/tags/#{version_aja}.tar.gz
+Source5:        vst3sdk-%{version_vst3sdk}.tar.gz
 
 %if 0%{?fedora} > 42
 Patch0:         obs-studio-fix-build-against-qt-6-10.patch
@@ -183,6 +185,9 @@ strip %{_builddir}/SOURCES/CEF/Release/{*.so*,chrome-sandbox}
 # ninja -f build.ninja
 # cmake --install ajalibraries/ajantv2
 
+# unpack VST3 SDK
+tar -x --gzip -f %{SOURCE5} -C %{_builddir}/SOURCES
+
 
 %build
 %cmake -DOBS_VERSION_OVERRIDE=%{version_no_tilde} \
@@ -198,6 +203,7 @@ strip %{_builddir}/SOURCES/CEF/Release/{*.so*,chrome-sandbox}
 %if ! %{with webrtc}
        -DENABLE_WEBRTC=OFF \
 %endif
+       -DENABLE_VST3=ON -DSTEINBERG_VST3_PATH="%{_builddir}/SOURCES/vst3sdk" \
        -DENABLE_BROWSER=ON -DCEF_ROOT_DIR="%{_builddir}/SOURCES/CEF" \
        -DTWITCH_CLIENTID='' \
        -DTWITCH_HASH='' \
@@ -234,6 +240,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 %ifarch %{x86_64}
 %{_bindir}/obs-nvenc-test
 %endif
+%{_bindir}/obs-vst3-scanner
 %{_datadir}/metainfo/com.obsproject.Studio.metainfo.xml
 %{_datadir}/applications/com.obsproject.Studio.desktop
 %{_datadir}/icons/hicolor/*/apps/com.obsproject.Studio.*
@@ -253,6 +260,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 %{_includedir}/obs/
 
 %changelog
+* Fri Dec 04 2026 Tarulia <mihawk.90+git@googlemail.com> - 33.1.0~beta1-11
+- Update to 33.1.0~beta1
+- Enable VST3 support
+
 * Fri Nov 20 2026 Tarulia <mihawk.90+git@googlemail.com> - 33.0.2-11
 - Update to 33.0.2
 - Use v2 CEF tarball

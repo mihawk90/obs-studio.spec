@@ -3,5 +3,6 @@ obs-studio/
 f_downloads/
 f_upload/
 mock_root/
+vst3sdk/
 tag-msg
 commit-msg

@@ -2,17 +2,37 @@
 
 spec=./obs-studio.spec
 
+if [ ! -d "obs-studio" ]; then
+	git clone git@github.com:obsproject/obs-studio.git obs-studio
+fi
+
+if [ ! -d "vst3sdk" ]; then
+	git clone git@github.com:steinbergmedia/vst3sdk.git vst3sdk
+fi
+
 pushd obs-studio
 git reset --hard
 git checkout master
 git pull
-echo "git pull exit: $?"
 if [[ "$?" != 0 ]]; then
-	echo 'git pull failed'
+	echo 'git pull failed for obs-studio'
 	exit 1
 fi
 obsVer=$(git tag --list --sort=taggerdate | tail -n1)
 git checkout $obsVer
+git submodule update --init --recursive
+git submodule status
+popd
+
+pushd vst3sdk
+git reset --hard
+git checkout master
+git pull
+if [[ "$?" != 0 ]]; then
+	echo 'git pull failed for vst3sdk'
+	exit 1
+fi
+git checkout "$(cat $spec | grep version_vst3sdk | cut -d" " -f3)"
 git submodule update --init --recursive
 git submodule status
 popd

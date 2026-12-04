@@ -55,6 +55,7 @@ set -x
 ### build phase
 rm ./f_downloads/obs-studio-*.tar.gz ./f_downloads/*.patch
 tar --exclude-vcs -czf ./f_downloads/obs-studio-$mver.tar.gz ./obs-studio
+tar --exclude-vcs -czf ./f_downloads/vst3sdk-"$(cat $spec | grep version_vst3sdk | cut -d" " -f3)".tar.gz ./vst3sdk
 spectool -g $spec --directory ./f_downloads --define "_target_cpu $arch"
 cp *.patch ./f_downloads
 rm -rf ./f_upload/$frel/$arch/
