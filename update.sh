@@ -32,7 +32,7 @@ if [[ "$?" != 0 ]]; then
 	echo 'git pull failed for vst3sdk'
 	exit 1
 fi
-git checkout "$(cat $spec | grep version_vst3sdk | cut -d" " -f3)"
+git checkout "$(cat ../$spec | grep version_vst3sdk | cut -d" " -f3)"
 git submodule update --init --recursive
 git submodule status
 popd
