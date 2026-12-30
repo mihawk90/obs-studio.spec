@@ -29,7 +29,7 @@
 %endif
 
 Name:           obs-studio
-Version:        33.1.0~beta1
+Version:        33.1.0
 Release:        11%{?dist}
 Summary:        Open Broadcaster Software Studio
 
@@ -260,6 +260,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 %{_includedir}/obs/
 
 %changelog
+* Wed Dec 30 2026 Tarulia <mihawk.90+git@googlemail.com> - 33.1.0-11
+- Update to 33.1.0
+
 * Fri Dec 04 2026 Tarulia <mihawk.90+git@googlemail.com> - 33.1.0~beta1-11
 - Update to 33.1.0~beta1
 - Enable VST3 support
